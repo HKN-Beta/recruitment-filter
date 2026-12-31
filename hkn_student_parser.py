@@ -31,10 +31,11 @@ SOPHOMORES_FILE_PATH = f"{REPORTS_DIR}/sophomores.csv"
 REPORT_FILE_PATH = f"{REPORTS_DIR}/report.log"
 ERROR_LOG_FILE_PATH = f"{REPORTS_DIR}/errors.log"
 
-# Cutoff percentages by grade level
+# Cutoff percentages by grade level and credit requirement
 SENIOR_CUTOFF = 0.33   # 30% for seniors
 JUNIOR_CUTOFF = 0.25   # 25% for juniors
 SOPHOMORE_CUTOFF = 0.20  # 20% for sophomores
+CREDITS_REQURIED = 6
 
 # === SAMPLE DATA CONFIGURATION ===
 SAMPLE_GPA_MEAN = 3.5
@@ -288,7 +289,7 @@ def sort_alphabetically(students):
 
 def remove_less_than_10_ece_credits(students):
   """Filter students with at least 10 ECE credits"""
-  return [student for student in students if student.num_ece_credits >= 10]
+  return [student for student in students if student.num_ece_credits >= CREDITS_REQURIED]
 
 def take_only_top_percentile(students, top_percent):
   """Take top percentage of students (assumes already sorted by GPA)"""
